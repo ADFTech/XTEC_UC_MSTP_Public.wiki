@@ -1,0 +1,2302 @@
+<span id="_Hlk488938499" class="anchor"></span>
+
+BACnet®
+ADF Configuration Tool
+User Manual
+Version 1.2
+
+Revision History
+{|
+| '''Version'''
+| '''Description'''
+| '''Tool Version'''
+| '''Prepared by'''
+| '''Date'''
+|-
+| <span id="_Hlk479844366" class="anchor"></span>1.0
+| ADF Configuration Tool User Manual
+| V1.3.3a
+| Lee Kin Shen
+| 06-Dec-16
+|-
+| 1.1
+| ADF Configuration Tool User Manual
+| V1.3.6.1
+| Lee Kin Shen
+| 13-Apr-16
+|-
+| 1.2
+| ADF Configuration Tool User Manual
+| V2.0.0.0
+| Lee Kin Shen and Fakhrul Syakirin
+| 28-July-17
+|-
+|}
+
+''<br />
+''<span id="_Toc80896166" class="anchor"><span id="_Toc80897220" class="anchor"></span></span>
+
+= Introduction =
+
+ADF Configuration Tool is a configuration &amp; programming tool for XTEC-UC-B series controller. Besides, this tool is also capable of scanning for BACnet devices and browse the BACnet objects of XTEC-UC-B series controller.
+
+The overall function includes the following:
+
+<ol style="list-style-type: lower-roman;">
+<li><p>Scan &amp; browse BACnet objects of XTEC series controller</p></li>
+<li><p>I/O configuration</p></li>
+<li><p>Calendar/Schedule configuration</p></li>
+<li><p>Logic programming</p></li>
+<li><p>Controller configuration import/export and open/save.</p></li></ol>
+
+= Installation &amp; Version Updates =
+
+The ADF Configuration Tool is a program that does not require any installation. To use the tool, extract the zip package [[images/UserManual/image1.png|159x19px]] to obtain the folder [[images/UserManual/image2.png|139x20px]].
+
+To update the tool to the latest version, kindly replace the following in the program folder:
+
+<ol style="list-style-type: lower-roman;">
+<li><p>ADF.exe</p></li>
+<li><p>Manual.pdf</p></li></ol>
+
+After the update, the program version can be viewed at '''Help â†’ About.'''
+
+[[images/UserManual/image3.png|291x139px]]
+
+= Overview =
+
+The program will show the interface as the following when it is first executed.
+
+[[images/UserManual/image4.png|635x361px]]
+
+<ol style="list-style-type: lower-roman;">
+<li><p>'''Menu Bar:''' Menu to access device transfer operation tools and program version.</p></li>
+<li><p>'''Module Tab:''' Select BACnet object modules for configuration.</p></li>
+<li><p>'''Network Setting:''' Set network connection settings and scan network devices.</p></li>
+<li><p>'''Device Browser:''' Browse available devices on the network.</p></li>
+<li><p>'''Device Information:''' Lists general information of currently connected device.</p></li>
+<li><p>'''Status Bar:''' Display device connection status and name.</p></li>
+<li></li></ol>
+
+= Modules =
+
+== Devices ==
+
+This tab deals with device connection and information in general.
+
+=== Setting up connection ===
+
+To start the connection with BACnet device, follow the following steps:
+
+'''Step 1: Select the communication protocol type'''
+
+[[images/UserManual/image5.png|93x130px]]
+
+'''Step 2-1: (For IP) Select the IP interface and port'''
+
+[[images/UserManual/image6.png|210x63px]]
+
+'''Step 2-2: (For MS/TP) Select the COM port and baud rate'''
+
+[[images/UserManual/image7.png|213x63px]]
+
+'''Step 3: Scan the network for result'''
+
+[[images/UserManual/image8.png|222x212px]]
+
+Click '''Scan'''.
+
+'''Step 4: Obtain scan result &amp; connect to device'''
+
+[[images/UserManual/image9.png|348x157px]]
+
+Now you have all the devices on the network listed and ready to connect to them. Selects the '''device''' (not the router) listed in the device browser that belongs to XTEC-UC-B series. The status bar at the bottom will be showing '''ONLINE''' along with the device name, and the device information section will be updated.
+
+[[images/UserManual/image10.png|635x349px]]
+
+=== View/Set device information ===
+
+The buttons lining up at the bottom-right corner are described below:
+
+{|
+! Button
+! Action
+|-
+| '''REFRESH'''
+| Refreshes device information by requesting it again from the device.
+|-
+| '''TIME SYNC'''
+| Sets device time to match host (computer) clock.
+|-
+| '''REBOOT'''
+| Performs device soft reset (data left untouched).
+|-
+| '''RESET'''
+| Performs device hard reset (all data cleared).
+|}
+
+== Universal Input (UI) and Pulse Input (PI) ==
+
+UI and PI tabs have identical interface layout which allows user to add/delete input objects, links them to actual input port identified via their ID number and configures its properties. Depending on what type of board do the device, for example UI-18 or UI-22, UI count could reach 22 ports, while 2 ports are available for PI.
+
+[[images/UserManual/image11.png|635x312px]]
+
+=== Adding input to the list ===
+
+To add an input, follow the following steps:
+
+'''Step 1: Right click in the Input List area and select Add'''
+
+[[images/UserManual/image12.png|342x158px]]
+
+'''Step 2: Select input type and ID.'''
+
+{|
+| [[images/UserManual/image13.png|261x157px]]
+| [[images/UserManual/image14.png|257x136px]]
+|}
+
+Note that analog input type is not available for PI. Finally, click Add to add the input into the list. The â€œFaultâ€ column shows â€œConfiguration errorâ€ status since we still not configured the input yet. To delete the input, select the entry and press keyboard key â€œDeleteâ€.
+
+[[images/UserManual/image15.png|635x312px]]
+
+=== Configuring/Viewing input properties ===
+
+Properties available to the user are dependent to what type the input is, although some common properties aside from its ID and name exist throughout those types.
+
+==== Common properties ====
+
+{|
+| [[images/UserManual/image16.png|395x166px]][[images/UserManual/image17.png|299x160px]]
+| [[images/UserManual/image18.png|300x161px]]
+|}
+
+<ol style="list-style-type: lower-roman;">
+<li><p>'''UI / PI'''</p>
+<p>Selects the port to link to the input. The input then will only accept data from that particular port after that.</p></li>
+<li><p>'''Value'''</p>
+<p>Current value of the input.</p></li>
+<li><p>'''Out of service'''</p>
+<p>Signaling whether the port is currently in use or not.</p></li>
+<li><p>'''Reliability'''</p>
+<p>Shows port status whether it is working normally or having an error.</p></li></ol>
+
+==== Properties specific to analog input ====
+
+[[images/UserManual/image19.png|419x225px]]
+
+<ol style="list-style-type: lower-roman;">
+<li><p><span id="_Ref488994536" class="anchor"></span>'''UI type'''</p>
+<p>The sensor type for universal input. It can be configured as 0-5V, 0-10V, 0-20mA, 4-20mA, NTC type temperature sensing for 3k, 10k, 20k ohm or user defined, digital input and pulse input.</p></li>
+<li><p>'''Max/Min scale'''</p>
+<p>Maximum/Minimum scale in percentage for voltage/current type sensor.</p></li>
+<li><p>'''Offset'''</p>
+<p>Offset value for voltage/current/resistance/pulse type.</p></li></ol>
+
+By altering the parameters above, the perceived analog input is computed using the following formula:
+
+# Output Voltage, V
+
+<math>AI = \ MinV + \left\lbrack \frac{(Actual\ AI\ Value + Offset\ Value - Min\ Scale)}{(Max\ Scale - Min\ Scale)} \times (MaxV - MinV) \right\rbrack</math>
+
+# Output Current, mA
+
+<math>AI = \ \frac{(Actual\ AI\ Value + Offset\ Value - Min\ Scale)}{(Max\ Scale - Min\ Scale)} \times 20mA</math>
+
+==== Properties specific to binary input ====
+
+[[images/UserManual/image20.png|418x224px]]
+
+<ol style="list-style-type: lower-roman;">
+<li><p>'''Polarity'''</p>
+<p>If enabled, the input polarity reverses such that its value inverts.</p></li>
+<li><p>'''On/Off delay'''</p>
+<p>Maximum/Minimum scale in percentage for voltage/current type sensor.</p></li></ol>
+
+==== Properties specific to accumulator ====
+
+[[images/UserManual/image21.png|418x224px]]
+
+<ol style="list-style-type: lower-roman;">
+<li><p>'''Multiplier'''</p>
+<p>Multiplier for the counter value.</p></li>
+<li><p>'''Modulo'''</p>
+<p>Divider for the counter value.</p></li>
+<li><p>'''Offset Value'''</p>
+<p>Offset to the pulse counter value.</p></li>
+<li><p>'''Scale'''</p>
+<p>Scales the counter value range.</p></li>
+<li><p>'''Units'''</p>
+<p>Units of the accumulator value.</p></li></ol>
+
+== Platinum 1K Resistor (PT) Input ==
+
+PT count is fixed to 2 inputs, each fixed to a single port. All its parameter/setting descriptions can be found in Section 4.2.2 above.
+
+[[images/UserManual/image22.png|377x216px]]
+
+== Analog Output (AO) and Binary Output (BO) ==
+
+[[images/UserManual/image23.png|529x380px]]
+
+Like UI and PI tabs, Outputs tab has Output List that lists all available outputs on the board, and Output Properties List for each output. As all outputs have been fixed, no other output can be added or deleted by the user. Click to any output in the list to view its properties.
+
+=== Common properties ===
+
+{|
+| [[images/UserManual/image24.png|185x170px]]
+| [[images/UserManual/image25.png|187x162px]]
+|}
+
+These properties except for relinquish default have been explained before in Section 4.2.2.1.
+
+<ol style="list-style-type: lower-roman;">
+<li><p>'''Relinquish default'''</p>
+<p>Default value for the output.</p></li></ol>
+
+=== Properties specific to analog output ===
+
+[[images/UserManual/image26.png|185x170px]]
+
+<ol style="list-style-type: lower-roman;">
+<li><p>'''Max/Min range'''</p>
+<p>Maximum/Minimum range for AO value scaling.</p></li>
+<li><p>'''Max/Min output'''</p>
+<p>Maximum/Minimum range for AO value after being mapped from previous range. Also acts as maximum/minimum value possible for this AO.</p></li></ol>
+
+The resulted value will be computed using this formula:
+
+<math>AO = \ Min\ Output + \left\lbrack \frac{\left( Actual\ AO\ Value - Min\ Range \right)}{\left( Max\ Range - Min\ Range \right)} \times \left( Max\ Output - Min\ Output \right) \right\rbrack</math>
+
+=== Properties specific to binary output ===
+
+[[images/UserManual/image27.png|187x163px]]
+
+These properties except for hardware value have been explained before in Section 4.2.2.3.
+
+<ol style="list-style-type: lower-roman;">
+<li><p>'''Hardware (HW) value'''</p>
+<p>Since there are possible delays between the user setting the value and the actual value on the hardware, this property shows what value the hardware is holding.</p></li></ol>
+
+== Analog Value (AV) and Binary Value (BV) ==
+
+AV &amp; BV tab contains a list that contains all variables, 90 AVs and 20 BVs, on the device available for user to set and use using either logic functions, calendars and schedules. User simply needs to select which value they want to change and either double-clicks inside the Value column or directly keys in the value from the keyboard. For analog value, input could be in fraction and exponential (e or E) values, while only binary values (0 and 1) are accepted for binary value. User cannot add or delete any of these variables.
+
+[[images/UserManual/image28.png|483x306px]]
+
+== Calendars ==
+
+Calendar is a collection of dates. By itself, it does not affect any operation in the device, but when used with a schedule, a calendar could be a powerful construct as it can represent multiple dates at once. User cannot add or delete items in Calendar List.
+
+[[images/UserManual/image29.png|483x289px]]
+
+=== Adding date to the calendar ===
+
+To add a date to a calendar, follow the steps given below:
+
+'''Step 1: Select a calendar in Calendar List for the date to insert to'''
+
+[[images/UserManual/image30.png|176x81px]]
+
+'''Step 2: Right click in the Input List area and select Add'''
+
+'''Step 3: Select calendar entry type and the date'''
+
+{|
+| [[images/UserManual/image31.png|202x107px]]
+| [[images/UserManual/image32.png|201x106px]]
+| [[images/UserManual/image33.png|201x106px]]
+|}
+
+There are 3 types of calendar entry for user to select. For a single date, select Date. For a contiguous timeline like a range, select Date range where the user can set starting and end date for the range. Since there are a lot of events that are based on such week or such day on such month, a special type, Week and Day, is also available. Finally, click Add to add the entry to the calendar list.
+
+This is a sample when all 3 entry types are added to Calendar 1. Note that the Active properties has been automatically ticked to show that the current date set on the device is contained in this calendar. User might need to select other tab first and back to Calendars tab to see this change.
+
+[[images/UserManual/image34.png|433x253px]]
+
+=== Modifying calendar entry ===
+
+To modify a calendar entry, select a calendar in Calendar List and double-click at the entry in that calendar properties.
+
+=== Deleting calendar entry ===
+
+To delete the entry, select a calendar in Calendar List, select the entry in that calendar properties and press keyboard key â€œDeleteâ€.
+
+== Schedules ==
+
+A schedule is used to set values to any AO, BO, AV and BV variables based on time and date. Each schedule has weekly schedule for recurring time and exception schedule if user wants to use unique dates or previously set calendar item.
+
+[[images/UserManual/image35.png|635x260px]]
+
+=== Schedule List ===
+
+Here all 8 schedules available for the user are listed. The schedule value means what value is set to the schedule in that instant. This value is set by the device such that user cannot directly modify it. User cannot add or delete any schedule here.
+
+=== Schedule Properties List ===
+
+Common properties such as present value, out-of-service status and reliability are listed here, and already defined in Section 4.2.2.1. Other schedule-specific properties are defined here:
+
+<ol style="list-style-type: lower-roman;">
+<li><p>'''Schedule Default'''</p>
+<p>Default value for the schedule when it is inactive (not between start and end date).</p></li>
+<li><p>'''Start/End date'''</p>
+<p>Starting/Ending date for the schedule to become active (in use).</p></li>
+<li><p>'''Priority for writing'''</p>
+<p>If there is other write operation conducted to a variable that this schedule also targets, this value will determine which write will be given priority. Valid value for this is a numeric between 1-16, the higher the value the higher the priority.</p></li></ol>
+
+=== Exception Schedule List ===
+
+This is one approach for the user to set an event entry for the schedule. It can specify dates like the calendar entry or the whole calendar itself.
+
+==== Adding event to the exception schedule ====
+
+To add an event to the exception schedule, follow the steps given below:
+
+'''Step 1: Select a schedule in Schedule List for the event to insert to'''
+
+[[images/UserManual/image36.png|430x163px]]
+
+Set the start and end dates, along with Schedule Default and Priority for Writing if needed.
+
+'''Step 2: Right click in the Exception Event List area and select Add'''
+
+[[images/UserManual/image37.png|148x227px]]
+
+'''Step 3: Set date for the event to be added'''
+
+[[images/UserManual/image38.png|218x170px]]
+
+User can choose whether to use calendar that has been setup previously or adding a new date like in Section 4.6.1. Calendar instance means the number after text â€œCalendarâ€ in Calendar List. Finally, click Add button.
+
+==== Setting up event in exception schedule ====
+
+'''Step 1: Select the event in Exception Event List'''
+
+After user selects the event, place to insert time in Exception Event Details will appear.
+
+'''Step 2: Setup event details'''
+
+[[images/UserManual/image39.png|147x221px]]
+
+Double-clicking at the cell in Time column will initialize its content to 12:00:00 AM. User should put at what time will this event occurs, and the value that the event will set the schedule to. User can add another time by pressing Enter after finishing previous line or clicking other than the line. Event priority is useful when user has multiple exception events per schedule, and user want to prioritize some event more than the others. Valid event priority values are from 1 to 16.
+
+=== Weekly Schedule List ===
+
+Setting up an event for any day in weekly schedule is like when setting up event in exception schedule, except it is not attached to any event.
+
+=== Property Reference List ===
+
+A property reference can be viewed as a linkage between the schedule and a variable, either resides in current or remote device. Any change to the schedule value will be reflected at that variable too. To add a property reference, follow the steps given below:
+
+'''Step 1: Select a schedule in Schedule List for the entry to insert to'''
+
+'''Step 2: Right click in the Property Reference List area and select Add'''
+
+'''Step 3: Setup details of the variable to be linked'''
+
+[[images/UserManual/image40.png|219x117px]]
+
+<ol style="list-style-type: lower-roman;">
+<li><p>'''Object'''</p>
+<p>Type of the variable, such as AO, AV, BO and BV. Its index is set in the dialog box at its right.</p></li>
+<li><p>'''Property'''</p>
+<p>Property of the variable to be changed. Currently only PROP_PRESENT_VALUE is supported.</p></li>
+<li><p>'''Array index'''</p>
+<p>Index of the property value. Currently is not used.</p></li>
+<li><p>'''Device'''</p>
+<p>Set to ID of the device that the variable resides, or empty for current device.</p></li></ol>
+
+=== Save Buttons ===
+
+After all schedules have been setup, user can save the schedules into the currently connected device. There are two separate buttons for saving, one for schedules and another specifically for property references.
+
+== Logic ==
+
+The Logic module consists of Logic Function List and Logic Sequence. It contains 41 logic functions for various applications. The Logic Sequence will show the name and brief description of the designed logic in sequence. The logics implemented are listed in [[#appendix-b-logic-module-function|Appendix B]] in this manual.
+
+[[images/UserManual/image41.png|503x285px]]
+
+To create a logic sequence, follow the steps given below:
+
+'''Step 1: Select a logic function in Logic Function List'''
+
+Double-clicking at any logic function will display a dialog box for the user to fill the details of the logic. Refer to [[#appendix-b-logic-module-function|Appendix B]] for description for each dialog box parameters. All logic functions will be assigned sequence number which the user can set in the dialog box; the logic will be executed in that sequence.
+
+'''Step 2: Confirm logic sequence in Logic Sequence'''
+
+[[images/UserManual/image42.png|295x154px]]
+
+Here, 2 logic functions, AND and AVERAGE, along with optional END marker have been added. Particularly should be given attention is the input/output targets in the Content column. User can delete any entry by selecting at the entry and pressing â€œDeleteâ€ key or clicking at the Delete button at the bottom.
+
+'''Step 3: Saves the sequence to the device'''
+
+Clicking the â€œSave to deviceâ€ button will save the logic sequence to the device. A progress bar will appear showing how longer will it take for the operation to complete.
+
+'''Step 4: Obtain the sequence from the device'''
+
+User also can obtain the logic sequence that is currently loaded/used by the device by clicking â€œRead from deviceâ€, at which a progress bar will appear.
+
+== NTC Table ==
+
+[[images/UserManual/image43.png|347x287px]]
+
+This module is used to modify the NTC table (Resistance vs. Temperature Curve) that will correspond to UI type User NTC as described in 4.2.2.2. User has 2 options on how to modify this table: manually or by loading the data from CSV file. For the former method, user can key in the value pairs directly in NTC Table space and press Enter. To load data from the file, follow the steps below:
+
+'''Step 1: Click Load CSV button'''
+
+[[images/UserManual/image44.png|577x349px]]
+
+A dialog box appears for the user to locate the file containing the NTC data. After clicking Open, the imported data will appear in NTC Table area.
+
+'''Step 2: View/Modify the value pair in NTC Table '''
+
+[[images/UserManual/image45.png|347x287px]]
+
+User still can modify any value by the same method for manual data entry described before.
+
+'''Step 3: Saves the table to the device'''
+
+Clicking the â€œSave to deviceâ€ button will save the NTC Table to the device. A progress bar will appear showing how longer will it take for the operation to complete.
+
+'''Step 4: Obtain the table from the device'''
+
+User also can obtain the NTC Table that is currently loaded/used by the device by clicking â€œRead from deviceâ€, at which a progress bar will appear.
+
+= Menu Bar =
+
+The menu bar contains options controlling the operation and content for ADF Configuration Tool itself. This section will describe each item starting from the top.
+
+[[images/UserManual/image46.png|346x287px]]
+
+== Options â†’ Mode ==
+
+ADF Configuration Tool works by periodically refreshing the data displayed by requesting current data from connected device. User can enable or disable this operation by setting the mode to Online or Offline, respectively. The colored box and connection status at the status bar will reflect this change as shown below:
+
+{|
+| [[images/UserManual/image47.png|230x21px]]
+| [[images/UserManual/image48.png|232x20px]]
+|}
+
+The device is still connected to the program regardless of the mode; user can still save to or read data from the device by clicking on corresponding buttons. Thus, the offline mode is useful when user needs to freeze and/or modify some data in Configuration Tool without it being overwritten by the data from device.
+
+== Options â†’ Import/Export ==
+
+ADF Configuration Tool supports import and export of configuration files to and from the connected device. It helps reducing time taken for the user to replicate configuration between multiple devices. A progress bar will appear to show how longer will it take for the transfer to complete.
+
+== Options â†’ Open/Save ==
+
+ADF Configuration Tool supports opening and saving of device configuration to file for later viewing and editing by the program. Clicking either buttons will make a file dialog to open for user to locate the BIN file.
+
+== Options â†’ Exit ==
+
+Exits the program.
+
+== Help â†’ About ==
+
+Shows current version of the program.
+
+= Event Log =
+
+To access the ADF Configuration Tool event log, open the folder where the Configuration Tool executable is located, and search for a file named logfile.txt.
+
+[[images/UserManual/image49.png|635x305px]]
+
+<span id="_NV_Channel_Index" class="anchor"><span id="_Raw_Value_Setting_in_CP" class="anchor"></span></span>
+
+The log entry is formatted like this:
+
+&lt;Date&gt;<span id="_Hlk489004472" class="anchor"></span>&lt;space&gt;&lt;Time&gt;&lt;space&gt;[&lt;Device name&gt;]&lt;space&gt;&lt;Log message&gt;
+
+= Appendix A: Resistance Vs. Temperature Curve Table =
+
+{|
+! '''Temperature'''
+! '''Resistance (Î©)'''
+|-
+| '''Â°C'''
+| '''Â°F'''
+| '''NTC_10k'''
+| '''NTC_10k2'''
+| '''NTC_3k'''
+| '''NTC_20k'''
+| '''PT_1K'''
+|-
+| '''-15'''
+| '''5'''
+| '''61020'''
+| '''72957'''
+| '''21887'''
+| '''163500'''
+| '''941'''
+|-
+| '''-14'''
+| '''7'''
+| '''58010'''
+| '''68982'''
+| '''20695'''
+| '''154160'''
+| '''945'''
+|-
+| '''-13'''
+| '''9'''
+| '''55170'''
+| '''65246'''
+| '''19574'''
+| '''145400'''
+| '''949'''
+|-
+| '''-12'''
+| '''10'''
+| '''52490'''
+| '''61736'''
+| '''18521'''
+| '''137200'''
+| '''953'''
+|-
+| '''-11'''
+| '''12'''
+| '''49950'''
+| '''58434'''
+| '''17530'''
+| '''129500'''
+| '''957'''
+|-
+| '''-10'''
+| '''14'''
+| '''47540'''
+| '''55329'''
+| '''16599'''
+| '''122280'''
+| '''961'''
+|-
+| '''-9'''
+| '''16'''
+| '''45270'''
+| '''52407'''
+| '''15722'''
+| '''115480'''
+| '''965'''
+|-
+| '''-8'''
+| '''18'''
+| '''43110'''
+| '''49656'''
+| '''14897'''
+| '''109120'''
+| '''969'''
+|-
+| '''-7'''
+| '''19'''
+| '''41080'''
+| '''47066'''
+| '''14120'''
+| '''103140'''
+| '''973'''
+|-
+| '''-6'''
+| '''21'''
+| '''39140'''
+| '''44626'''
+| '''13388'''
+| '''97520'''
+| '''977'''
+|-
+| '''-5'''
+| '''23'''
+| '''37310'''
+| '''42327'''
+| '''12698'''
+| '''92240'''
+| '''980'''
+|-
+| '''-4'''
+| '''25'''
+| '''35580'''
+| '''40159'''
+| '''12048'''
+| '''87260'''
+| '''984'''
+|-
+| '''-3'''
+| '''27'''
+| '''33930'''
+| '''38115'''
+| '''11435'''
+| '''82600'''
+| '''988'''
+|-
+| '''-2'''
+| '''28'''
+| '''32370'''
+| '''36187'''
+| '''10856'''
+| '''78200'''
+| '''992'''
+|-
+| '''-1'''
+| '''30'''
+| '''30890'''
+| '''34368'''
+| '''10310'''
+| '''74060'''
+| '''996'''
+|-
+| '''0'''
+| '''32'''
+| '''29490'''
+| '''32650'''
+| '''9795'''
+| '''70160'''
+| '''1000'''
+|-
+| '''1'''
+| '''34'''
+| '''28160'''
+| '''31029'''
+| '''9309'''
+| '''66480'''
+| '''1004'''
+|-
+| '''2'''
+| '''36'''
+| '''26890'''
+| '''29498'''
+| '''8849'''
+| '''63020'''
+| '''1008'''
+|-
+| '''3'''
+| '''37'''
+| '''25690'''
+| '''28052'''
+| '''8416'''
+| '''59760'''
+| '''1012'''
+|-
+| '''4'''
+| '''39'''
+| '''24540'''
+| '''26685'''
+| '''8006'''
+| '''56680'''
+| '''1016'''
+|-
+| '''5'''
+| '''41'''
+| '''23460'''
+| '''25392'''
+| '''7618'''
+| '''53780'''
+| '''1020'''
+|-
+| '''6'''
+| '''43'''
+| '''22430'''
+| '''24170'''
+| '''7251'''
+| '''51060'''
+| '''1023'''
+|-
+| '''7'''
+| '''45'''
+| '''21440'''
+| '''23013'''
+| '''6904'''
+| '''48460'''
+| '''1027'''
+|-
+| '''8'''
+| '''46'''
+| '''20510'''
+| '''21918'''
+| '''6575'''
+| '''46040'''
+| '''1031'''
+|-
+| '''9'''
+| '''48'''
+| '''19620'''
+| '''20882'''
+| '''6265'''
+| '''43720'''
+| '''1035'''
+|-
+| '''10'''
+| '''50'''
+| '''18780'''
+| '''19901'''
+| '''5970'''
+| '''41560'''
+| '''1039'''
+|-
+| '''11'''
+| '''52'''
+| '''17980'''
+| '''18971'''
+| '''5691'''
+| '''39500'''
+| '''1043'''
+|-
+| '''12'''
+| '''54'''
+| '''17210'''
+| '''18090'''
+| '''5427'''
+| '''37560'''
+| '''1047'''
+|-
+| '''13'''
+| '''55'''
+| '''16480'''
+| '''17255'''
+| '''5177'''
+| '''35720'''
+| '''1051'''
+|-
+| '''14'''
+| '''57'''
+| '''15790'''
+| '''16463'''
+| '''4939'''
+| '''33980'''
+| '''1055'''
+|-
+| '''15'''
+| '''59'''
+| '''15130'''
+| '''15712'''
+| '''4714'''
+| '''32340'''
+| '''1059'''
+|-
+| '''16'''
+| '''61'''
+| '''14500'''
+| '''14999'''
+| '''4500'''
+| '''30780'''
+| '''1062'''
+|-
+| '''17'''
+| '''63'''
+| '''13900'''
+| '''14323'''
+| '''4297'''
+| '''29320'''
+| '''1066'''
+|-
+| '''18'''
+| '''64'''
+| '''13330'''
+| '''13681'''
+| '''4104'''
+| '''27920'''
+| '''1070'''
+|-
+| '''19'''
+| '''66'''
+| '''12780'''
+| '''13072'''
+| '''3922'''
+| '''26600'''
+| '''1074'''
+|-
+| '''20'''
+| '''68'''
+| '''12260'''
+| '''12493'''
+| '''3748'''
+| '''25360'''
+| '''1078'''
+|-
+| '''21'''
+| '''70'''
+| '''11770'''
+| '''11942'''
+| '''3583'''
+| '''24160'''
+| '''1082'''
+|-
+| '''22'''
+| '''72'''
+| '''11290'''
+| '''11419'''
+| '''3426'''
+| '''23040'''
+| '''1086'''
+|-
+| '''23'''
+| '''73'''
+| '''10840'''
+| '''10922'''
+| '''3277'''
+| '''21980'''
+| '''1090'''
+|-
+| '''24'''
+| '''75'''
+| '''10410'''
+| '''10450'''
+| '''3135'''
+| '''20960'''
+| '''1094'''
+|-
+| '''25'''
+| '''77'''
+| '''10000'''
+| '''10000'''
+| '''3000'''
+| '''20000'''
+| '''1097'''
+|-
+| '''26'''
+| '''79'''
+| '''9602'''
+| '''9572'''
+| '''2872'''
+| '''19096'''
+| '''1101'''
+|-
+| '''27'''
+| '''81'''
+| '''9226'''
+| '''9165'''
+| '''2750'''
+| '''18232'''
+| '''1105'''
+|-
+| '''28'''
+| '''82'''
+| '''8866'''
+| '''8777'''
+| '''2633'''
+| '''17412'''
+| '''1109'''
+|-
+| '''29'''
+| '''84'''
+| '''8522'''
+| '''8408'''
+| '''2522'''
+| '''16632'''
+| '''1113'''
+|-
+| '''30'''
+| '''86'''
+| '''8194'''
+| '''8057'''
+| '''2417'''
+| '''15892'''
+| '''1117'''
+|-
+| '''31'''
+| '''88'''
+| '''7879'''
+| '''7722'''
+| '''2317'''
+| '''15188'''
+| '''1121'''
+|-
+| '''32'''
+| '''90'''
+| '''7579'''
+| '''7402'''
+| '''2221'''
+| '''14520'''
+| '''1125'''
+|-
+| '''33'''
+| '''91'''
+| '''7291'''
+| '''7098'''
+| '''2129'''
+| '''13884'''
+| '''1128'''
+|-
+| '''34'''
+| '''93'''
+| '''7016'''
+| '''6808'''
+| '''2042'''
+| '''13280'''
+| '''1132'''
+|-
+| '''35'''
+| '''95'''
+| '''6752'''
+| '''6531'''
+| '''1959'''
+| '''12704'''
+| '''1136'''
+|-
+| '''36'''
+| '''97'''
+| '''6500'''
+| '''6267'''
+| '''1880'''
+| '''12156'''
+| '''1140'''
+|-
+| '''37'''
+| '''99'''
+| '''6258'''
+| '''6015'''
+| '''1805'''
+| '''11636'''
+| '''1144'''
+|-
+| '''38'''
+| '''100'''
+| '''6027'''
+| '''5775'''
+| '''1733'''
+| '''11140'''
+| '''1148'''
+|-
+| '''39'''
+| '''102'''
+| '''5805'''
+| '''5545'''
+| '''1664'''
+| '''10666'''
+| '''1152'''
+|-
+| '''40'''
+| '''104'''
+| '''5592'''
+| '''5326'''
+| '''1598'''
+| '''10216'''
+| '''1155'''
+|-
+| '''41'''
+| '''106'''
+| '''5389'''
+| '''5117'''
+| '''1535'''
+| '''9788'''
+| '''1159'''
+|-
+| '''42'''
+| '''108'''
+| '''5194'''
+| '''4917'''
+| '''1475'''
+| '''9380'''
+| '''1163'''
+|-
+| '''43'''
+| '''109'''
+| '''5007'''
+| '''4725'''
+| '''1418'''
+| '''8990'''
+| '''1167'''
+|-
+| '''44'''
+| '''111'''
+| '''4827'''
+| '''4543'''
+| '''1363'''
+| '''8618'''
+| '''1171'''
+|-
+| '''45'''
+| '''113'''
+| '''4655'''
+| '''4368'''
+| '''1310'''
+| '''8264'''
+| '''1175'''
+|-
+| '''46'''
+| '''115'''
+| '''4490'''
+| '''4201'''
+| '''1260'''
+| '''7926'''
+| '''1179'''
+|-
+| '''47'''
+| '''117'''
+| '''4331'''
+| '''4041'''
+| '''1212'''
+| '''7604'''
+| '''1182'''
+|-
+| '''48'''
+| '''118'''
+| '''4179'''
+| '''3888'''
+| '''1166'''
+| '''7296'''
+| '''1186'''
+|-
+| '''49'''
+| '''120'''
+| '''4033'''
+| '''3742'''
+| '''1123'''
+| '''7002'''
+| '''1190'''
+|-
+| '''50'''
+| '''122'''
+| '''3893'''
+| '''3602'''
+| '''1081'''
+| '''6722'''
+| '''1194'''
+|-
+| '''51'''
+| '''124'''
+| '''3758'''
+| '''3468'''
+| '''1040'''
+| '''6454'''
+| '''1198'''
+|-
+| '''52'''
+| '''126'''
+| '''3629'''
+| '''3340'''
+| '''1002'''
+| '''6200'''
+| '''1202'''
+|-
+| '''53'''
+| '''127'''
+| '''3505'''
+| '''3217'''
+| '''965'''
+| '''5954'''
+| '''1206'''
+|-
+| '''54'''
+| '''129'''
+| '''3385'''
+| '''3099'''
+| '''930'''
+| '''5722'''
+| '''1209'''
+|-
+| '''55'''
+| '''131'''
+| '''3271'''
+| '''2986'''
+| '''896'''
+| '''5498'''
+| '''1213'''
+|-
+| '''56'''
+| '''133'''
+| '''3160'''
+| '''2878'''
+| '''863'''
+| '''5284'''
+| '''1217'''
+|-
+| '''57'''
+| '''135'''
+| '''3054'''
+| '''2774'''
+| '''832'''
+| '''5080'''
+| '''1221'''
+|-
+| '''58'''
+| '''136'''
+| '''2952'''
+| '''2675'''
+| '''803'''
+| '''4886'''
+| '''1225'''
+|-
+| '''59'''
+| '''138'''
+| '''2854'''
+| '''2579'''
+| '''774'''
+| '''4698'''
+| '''1229'''
+|-
+| '''60'''
+| '''140'''
+| '''2760'''
+| '''2488'''
+| '''746'''
+| '''4520'''
+| '''1232'''
+|-
+| '''61'''
+| '''142'''
+| '''2669'''
+| '''2400'''
+| '''720'''
+| '''4348'''
+| '''1236'''
+|-
+| '''62'''
+| '''144'''
+| '''2582'''
+| '''2316'''
+| '''695'''
+| '''4184'''
+| '''1240'''
+|-
+| '''63'''
+| '''145'''
+| '''2498'''
+| '''2235'''
+| '''671'''
+| '''4028'''
+| '''1244'''
+|-
+| '''64'''
+| '''147'''
+| '''2417'''
+| '''2157'''
+| '''647'''
+| '''3878'''
+| '''1248'''
+|-
+| '''65'''
+| '''149'''
+| '''2339'''
+| '''2083'''
+| '''625'''
+| '''3734'''
+| '''1252'''
+|-
+| '''66'''
+| '''151'''
+| '''2264'''
+| '''2011'''
+| '''603'''
+| '''3596'''
+| '''1255'''
+|-
+| '''67'''
+| '''153'''
+| '''2191'''
+| '''1942'''
+| '''583'''
+| '''3464'''
+| '''1259'''
+|-
+| '''68'''
+| '''154'''
+| '''2122'''
+| '''1876'''
+| '''563'''
+| '''3338'''
+| '''1263'''
+|-
+| '''69'''
+| '''156'''
+| '''2055'''
+| '''1813'''
+| '''544'''
+| '''3216'''
+| '''1267'''
+|-
+| '''70'''
+| '''158'''
+| '''1990'''
+| '''1752'''
+| '''526'''
+| '''3100'''
+| '''1271'''
+|-
+| '''71'''
+| '''160'''
+| '''1928'''
+| '''1693'''
+| '''508'''
+| '''2988'''
+| '''1275'''
+|-
+| '''72'''
+| '''162'''
+| '''1868'''
+| '''1637'''
+| '''491'''
+| '''2882'''
+| '''1278'''
+|-
+| '''73'''
+| '''163'''
+| '''1810'''
+| '''1582'''
+| '''475'''
+| '''2778'''
+| '''1282'''
+|-
+| '''74'''
+| '''165'''
+| '''1754'''
+| '''1530'''
+| '''459'''
+| '''2680'''
+| '''1286'''
+|-
+| '''75'''
+| '''167'''
+| '''1700'''
+| '''1480'''
+| '''444'''
+| '''2586'''
+| '''1290'''
+|-
+| '''76'''
+| '''169'''
+| '''1648'''
+| '''1432'''
+| '''430'''
+| '''2494'''
+| '''1294'''
+|-
+| '''77'''
+| '''171'''
+| '''1598'''
+| '''1385'''
+| '''416'''
+| '''2408'''
+| '''1298'''
+|-
+| '''78'''
+| '''172'''
+| '''1550'''
+| '''1340'''
+| '''402'''
+| '''2324'''
+| '''1301'''
+|-
+| '''79'''
+| '''174'''
+| '''1503'''
+| '''1297'''
+| '''389'''
+| '''2244'''
+| '''1305'''
+|-
+| '''80'''
+| '''176'''
+| '''1458'''
+| '''1255'''
+| '''377'''
+| '''2166'''
+| '''1309'''
+|-
+| '''81'''
+| '''178'''
+| '''1414'''
+| '''1215'''
+| '''365'''
+| '''2092'''
+| '''1313'''
+|-
+| '''82'''
+| '''180'''
+| '''1372'''
+| '''1177'''
+| '''353'''
+| '''2020'''
+| '''1317'''
+|-
+| '''83'''
+| '''181'''
+| '''1332'''
+| '''1140'''
+| '''342'''
+| '''1952'''
+| '''1320'''
+|-
+| '''84'''
+| '''183'''
+| '''1293'''
+| '''1104'''
+| '''331'''
+| '''1886'''
+| '''1324'''
+|-
+| '''85'''
+| '''185'''
+| '''1255'''
+| '''1070'''
+| '''321'''
+| '''1823'''
+| '''1328'''
+|-
+| '''86'''
+| '''187'''
+| '''1218'''
+| '''1037'''
+| '''311'''
+| '''1762'''
+| '''1332'''
+|-
+| '''87'''
+| '''189'''
+| '''1183'''
+| '''1005'''
+| '''302'''
+| '''1703'''
+| '''1336'''
+|-
+| '''88'''
+| '''190'''
+| '''1149'''
+| '''974'''
+| '''292'''
+| '''1647'''
+| '''1340'''
+|-
+| '''89'''
+| '''192'''
+| '''1116'''
+| '''944'''
+| '''283'''
+| '''1592'''
+| '''1343'''
+|-
+| '''90'''
+| '''194'''
+| '''1084'''
+| '''916'''
+| '''275'''
+| '''1540'''
+| '''1347'''
+|-
+| '''91'''
+| '''196'''
+| '''1053'''
+| '''888'''
+| '''266'''
+| '''1490'''
+| '''1351'''
+|-
+| '''92'''
+| '''198'''
+| '''1023'''
+| '''861'''
+| '''258'''
+| '''1441'''
+| '''1355'''
+|-
+| '''93'''
+| '''199'''
+| '''994'''
+| '''835'''
+| '''251'''
+| '''1395'''
+| '''1359'''
+|-
+| '''94'''
+| '''201'''
+| '''966'''
+| '''811'''
+| '''243'''
+| '''1350'''
+| '''1362'''
+|-
+| '''95'''
+| '''203'''
+| '''939'''
+| '''787'''
+| '''236'''
+| '''1306'''
+| '''1366'''
+|-
+| '''96'''
+| '''205'''
+| '''913'''
+| '''764'''
+| '''229'''
+| '''1265'''
+| '''1370'''
+|-
+| '''97'''
+| '''207'''
+| '''888'''
+| '''741'''
+| '''222'''
+| '''1225'''
+| '''1374'''
+|-
+| '''98'''
+| '''208'''
+| '''863'''
+| '''720'''
+| '''216'''
+| '''1186'''
+| '''1378'''
+|-
+| '''99'''
+| '''210'''
+| '''840'''
+| '''699'''
+| '''210'''
+| '''1149'''
+| '''1381'''
+|-
+| '''100'''
+| '''212'''
+| '''817'''
+| '''679'''
+| '''204'''
+| '''1113'''
+| '''1385'''
+|}
+
+= Appendix B: Logic Module Function =
+
+<span id="_Hlk489011483" class="anchor"></span>
+
+== AND ==
+
+[[images/UserManual/image50.png|234x411px]]
+
+Compare inputs with AND-gate to calculate the output.
+
+''Function''
+
+<math>OUTPUT = \ AND(\text{INPUT}_{1} + {\text{INP}UT}_{2} + ...\text{INPUT}_{n})</math>
+
+== AVERAGE ==
+
+[[images/UserManual/image51.png|234x411px]]
+
+Calculate the average of all inputs.
+
+''Function''
+
+<math>OUTPUT = \ \frac{\text{INPUT}_{1} + {\text{INP}UT}_{2} + ...\text{INPUT}_{n}}{n}</math>
+
+== BTU ==
+
+[[images/UserManual/image52.png|234x336px]]
+
+Calculate tonnage in British thermal unit (Btu) based on temperature difference and total flow rate.
+
+''Function''
+
+<math>OUTPUT = Const\  \times \ \left( T_{\text{hi}} - T_{\text{lo}} \right)\  \times (\text{flow}_{1} + \text{flow}_{2} + \text{flow}_{3} + \text{flow}_{4} + \text{flow}_{5} + \text{flow}_{6})</math>
+
+Where output is the tonnage in Btu unit.
+
+== COMMAND REF ==
+
+[[images/UserManual/image53.png|234x162px]]
+
+Command and refer an Input to Output depending on Interlock.
+
+''Function''
+
+When '''INTERLOCK''' = 1, '''OUTPUT''' = '''INPUT'''
+
+== CYCLIC PULSE OUTPUT ==
+
+[[images/UserManual/image54.png|234x212px]]
+
+Produce a cyclic pulse output in one-time cycle continuously.
+
+''Function''
+
+INPUT = ON time based on cycle time in percentage (0% - 100%)
+
+CYCLE TIME = Time in second of one cycle
+
+MIN ON TIME = Minimum on time
+
+MIN OFF TIME = Minimum off time
+
+OUTPUT = Binary output variable
+
+Calculated variable:
+
+CAL ON TIME = ON PERCENT X CYCLE TIME
+
+CAL OFF TIME = CYCLE TIME - OUTPUT ON TIME
+
+In one CYCLE TIME, the following rules applied:
+
+{|
+! Â 
+! REQUIREMENT TO '''ON''' OUTPUT
+! REQUIREMENT TO '''OFF''' OUTPUT
+|-
+| 1.
+| ACTUAL OFF TIME &gt; MIN OFF TIME
+| ACTUAL ON TIME &gt; MIN ON TIME
+|-
+| 2.
+| ACTUAL OFF TIME &gt; CAL OFF TIME
+| ACTUAL ON TIME &gt; CAL ON TIME
+|-
+| 3.
+| CAL ON TIME &gt; MIN ON TIME
+| CAL OFF TIME &gt; MIN OFF TIME
+|}
+
+*Note: Parameters set must follow the rules above for the logic to work.
+
+== DB COMPARATOR ==
+
+[[images/UserManual/image55.png|234x261px]]
+
+Compare a reference point with desired set point to achieve a binary output control.
+
+''Function''
+
+REF = Reference variable used to compare with set point as reference.
+
+SETPOINT = Set point variable, the desired control point.
+
+TRIGGER DB = Trigger dead band, used when turning output to 1
+
+RESET DB = Reset dead band, used when turning output to 0
+
+OFFSET = Set point offset
+
+NOT = Output Invert. 1 = Inverted Output, 0 = Normal Output
+
+OUTPUT = Output of logic in binary
+
+{|
+! CONDITION
+! OUTPUT
+|-
+| REF â‰¥ (SETPOINT + OFFSET) + TRIGGER DB
+| 1
+|-
+| REF â‰¤ (SETPOINT + OFFSET) - RESET DB
+| 0
+|}
+
+== DIVIDE ==
+
+[[images/UserManual/image56.png|234x162px]]
+
+Calculate the division of an input with a divisor.
+
+''Function''
+
+<math>OUTPUT = \text{INPUT}_{1} \div \text{INPUT}_{2}</math>
+
+== END ==
+
+[[images/UserManual/image57.png|234x87px]]
+
+Set sequence index as the end of logic sequence.
+
+== ENTHALPY ==
+
+[[images/UserManual/image58.png|234x162px]]
+
+Calculate enthalpy based on temperature and relative humidity.
+
+''Function''
+
+<math>OUTPUT = 1.01t + (2500 + 1.84t) \times h</math>
+
+t = TEMPERATURE
+
+h = %RH
+
+== FLIP FLOP ==
+
+[[images/UserManual/image59.png|234x162px]]
+
+Perform flip-flop logic.
+
+''Function''
+
+{|
+! SET
+! RESET
+! OUTPUT
+! Remarks
+|-
+| 1
+| 0
+| 1
+| Always 1
+|-
+| 0
+| 1
+| 0
+| Always 0
+|-
+| 1
+| 1
+| 0
+| RESET has higher priority than SET
+|-
+| 0
+| 0
+| Rem
+| Remain at current state
+|}
+
+== IF ELSE ==
+
+[[images/UserManual/image60.png|234x187px]]
+
+Compute IF-ELSE statement based on input status.
+
+''Function''
+
+If '''INPUT''' = 1, then '''OUTPUT''' = '''A'''; else '''OUTPUT''' = '''B'''
+
+{|
+! Input
+! Output
+|-
+| 1
+| A
+|-
+| 0
+| B
+|}
+
+== LIMIT ==
+
+[[images/UserManual/image61.png|234x187px]]
+
+Limit an analog output to maximum and minimum values.
+
+''Function''
+
+{|
+! CONDITION
+! OUTPUT
+|-
+| INPUT &gt; UPPER LIMIT
+| UPPER LIMIT
+|-
+| LOWER LIMIT &lt; INPUT &lt; UPPER LIMIT
+| INPUT
+|-
+| INPUT &lt; LOWER LIMIT
+| LOWER LIMIT
+|}
+
+== LINEAR 1 ==
+
+[[images/UserManual/image62.png|234x237px]]
+
+Plot a linear graph with 2 coordinates points as reference. Output will be modulated based on input and the linear equation.
+
+== LINEAR 2 ==
+
+[[images/UserManual/image63.png|234x187px]]
+
+Plot a linear graph with linear equation <math>OUTPUT = GRADIENT \times INPUT + INTERCEPT</math>. Output will be modulated based on input and the linear equation.
+
+== LOGICAL OPERATORS ==
+
+[[images/UserManual/image64.png|234x189px]]
+
+Compare INPUT_1 &amp; INPUT_2 based on the operator. If the statement is TRUE, then the output is 1; else 0.
+
+''Function''
+
+{|
+! &gt;
+! Greater than
+|-
+| &gt;=
+| Greater or equal than
+|-
+| &lt;
+| Less than
+|-
+| &lt;=
+| Less or equal than
+|-
+| ==
+| Equal
+|-
+| !=
+| Not equal
+|}
+
+== MAX ==
+
+[[images/UserManual/image65.png|234x411px]]
+
+Compare all inputs to find maximum value.
+
+''Function''
+
+<math>OUTPUT = \ MAX(\text{INPUT}_{1} + {\text{INP}UT}_{2} + ...\text{INPUT}_{n})</math>
+
+== MIN ==
+
+[[images/UserManual/image66.png|234x411px]]
+
+Compare all inputs to find minimum value.
+
+''Function''
+
+<math>OUTPUT = \ MIN(\text{INPUT}_{1} + {\text{INP}UT}_{2} + ...\text{INPUT}_{n})</math>
+
+== MIN ON-OFF TIME ==
+
+[[images/UserManual/image67.png|234x187px]]
+
+Perform a restriction to avoid binary output to change frequently by forcing minimum ON time and minimum OFF time.
+
+''Function''
+
+INPUT = Input variable
+
+MIN ON TIME = Minimum output ON time in seconds
+
+MIN OFF TIME = Minimum output OFF time in seconds
+
+OUTPUT = Output variable
+
+Condition:
+
+When '''INPUT''' is ON, '''OUTPUT''' will ON for '''MIN ON TIME''' in second regardless of the input status.
+
+When '''INPUT''' is OFF, '''OUTPUT''' will OFF for '''MIN OFF TIME''' in second regardless of input status.
+
+== MUL ==
+
+[[images/UserManual/image68.png|234x162px]]
+
+Calculate the multiplication of 2 inputs.
+
+''Function''
+
+<math>OUTPUT = \text{INPUT}_{1}\  \times \ \text{INPUT}_{2}</math>
+
+== NAND ==
+
+[[images/UserManual/image69.png|234x162px]]
+
+Compare inputs with NAND-gate to calculate the output.
+
+''Function''
+
+{|
+! Input 1
+! Input 2
+! Output
+|-
+| 0
+| 0
+| 1
+|-
+| 0
+| 1
+| 1
+|-
+| 1
+| 0
+| 1
+|-
+| 1
+| 1
+| 0
+|}
+
+== NOR ==
+
+[[images/UserManual/image70.png|234x162px]]
+
+Compare inputs with NOR-gate to calculate the output.
+
+''Function''
+
+{|
+! Input 1
+! Input 2
+! Output
+|-
+| 0
+| 0
+| 1
+|-
+| 0
+| 1
+| 0
+|-
+| 1
+| 0
+| 0
+|-
+| 1
+| 1
+| 0
+|}
+
+== NOT ==
+
+[[images/UserManual/image71.png|222x130px]]
+
+Compare input with NOT-gate to calculate the output.
+
+''Function''
+
+{|
+! Input
+! Output
+|-
+| 1
+| 0
+|-
+| 0
+| 1
+|}
+
+== NXOR ==
+
+[[images/UserManual/image72.png|222x153px]]
+
+Compare inputs with NXOR-gate to calculate the output.
+
+''Function''
+
+{|
+! Input 1
+! Input 2
+! Output
+|-
+| 0
+| 0
+| 1
+|-
+| 0
+| 1
+| 0
+|-
+| 1
+| 0
+| 0
+|-
+| 1
+| 1
+| 1
+|}
+
+== OFF DELAY ==
+
+[[images/UserManual/image73.png|222x153px]]
+
+Create a delay at output upon the change of input from 1 to 0.
+
+''Function''
+
+When INPUT changes from 1 to 0, after DELAY SEC, OUTPUT = INPUT
+
+== ON DELAY ==
+
+[[images/UserManual/image74.png|234x162px]]
+
+Create a delay at output upon the change of input from 0 to 1.
+
+''Function''
+
+When INPUT changes from 0 to 1, after DELAY SEC, OUTPUT = INPUT
+
+== OR ==
+
+[[images/UserManual/image75.png|234x411px]]
+
+Compare inputs with OR-gate to calculate the output.
+
+''Function''
+
+<math>OUTPUT = \ OR(\text{INPUT}_{1} + {\text{INP}UT}_{2} + ...\text{INPUT}_{n})</math>
+
+== PI ==
+
+[[images/UserManual/image76.png|234x360px]]
+
+Compute PI logic. Its purpose is to control the reference variable as close as possible to setpoint variable.
+
+''Function''
+
+{|
+! Parameters
+! Description
+|-
+| FEEDBACK
+| Reference variable (feedback of the PI loop)
+|-
+| SETPOINT
+| Setpoint variable (desired point to achieve)
+|-
+| Kp
+| Proportional gain
+|-
+| Ki
+| Integral gain
+|-
+| MAX
+| Maximum output value
+|-
+| DEFAULT
+| Default output value
+|-
+| MIN
+| Minimum output value
+|-
+| DBand
+| Dead band
+|-
+| INTERLOCK
+| Interlock with an input status to enable or disable PI
+|-
+| DIR
+| PID output direction. 0 = Direct, 1 = Reverse
+|-
+| OUTPUT
+| PID output
+|}
+
+== PID ==
+
+[[images/UserManual/image77.png|234x385px]]
+
+Compute PID logic. Its purpose is to control the reference variable as close as possible to setpoint variable.
+
+''Function''
+
+{|
+! Parameters
+! Description
+|-
+| FEEDBACK
+| Reference variable (feedback of the PID loop)
+|-
+| SETPOINT
+| Setpoint variable (desired point to achieve)
+|-
+| Kp
+| Proportional gain
+|-
+| Ki
+| Integral gain
+|-
+| MAX
+| Maximum output value
+|-
+| DEFAULT
+| Default output value
+|-
+| Kd
+| Differential gain
+|-
+| MIN
+| Minimum output value
+|-
+| DBand
+| Dead band
+|-
+| INTERLOCK
+| Interlock with an input status to enable or disable PID
+|-
+| DIR
+| PID output direction. 0 = Direct, 1 = Reverse
+|-
+| OUTPUT
+| PID output
+|}
+
+== PID ACTUAL ==
+
+[[images/UserManual/image78.png|234x287px]]
+
+Compute PID logic that follows closely to its actual theory. Its purpose is to control the reference variable as close as possible to setpoint variable.
+
+''Function''
+
+{|
+! Parameters
+! Description
+|-
+| FEEDBACK
+| Feedback variable (feedback of the PI loop)
+|-
+| SETPOINT
+| Setpoint variable (desired point to achieve)
+|-
+| Kp
+| Proportional gain
+|-
+| Ki
+| Integral gain
+|-
+| Kd
+| Differential gain
+|-
+| MAX
+| Maximum output value
+|-
+| MIN
+| Minimum output value
+|-
+| OUTPUT
+| PID output
+|}
+
+== PID LINEAR ==
+
+[[images/UserManual/image79.png|234x311px]]
+
+Compute PID logic in linear mode. Its purpose is to control the reference variable as close as possible to setpoint variable.
+
+''Function''
+
+{|
+! Parameters
+! Description
+|-
+| FEEDBACK
+| Feedback variable (feedback of the PID loop)
+|-
+| SETPOINT
+| Setpoint variable (desired point to achieve)
+|-
+| PBand
+| Default output value
+|-
+| DBand
+| Dead band
+|-
+| MAX
+| Maximum output value
+|-
+| MIN
+| Minimum output value
+|-
+| INTERLOCK
+| Interlock with an input status to enable or disable PID
+|-
+| DIR
+| PID output direction. 0 = Direct, 1 = Reverse
+|-
+| OUTPUT
+| PID output
+|}
+
+== PULSE OUTPUT ==
+
+[[images/UserManual/image80.png|234x136px]]
+
+Produce a pulse signal based on input.
+
+''Function''
+
+When INPUT changes from 0 to 1, OUTPUT will produce a pulse signal.
+
+== RESTRICTOR ==
+
+[[images/UserManual/image81.png|234x212px]]
+
+Restrict the rate of change of an input and refer it to an output.
+
+''Function''
+
+INPUT = Input variable
+
+INC. LIMIT = Increasing rate limit
+
+DEC. LIMIT = Decreasing rate limit
+
+INTERLOCK = Interlock with an input status to enable or disable function
+
+OUTPUT = Output variable
+
+{|
+! CONDITION
+! OUTPUT
+|-
+| INPUT &gt; (OUTPUT + INC. LIMIT)
+| INPUT + INC. LIMIT
+|-
+| (OUTPUT - DEC. LIMIT) &lt; INPUT &lt; (OUTPUT + INC. LIMIT)
+| INPUT
+|-
+| INPUT &lt; (OUTPUT - DEC. LIMIT)
+| INPUT - DEC. LIMIT
+|}
+
+== RUNTIME HOUR ==
+
+[[images/UserManual/image82.png|234x212px]]
+
+Calculate the device runtime in hours.
+
+''Function''
+
+INPUT: If INPUT = 1, OUTPUT increases by 1 for every hour. If INPUT = 0, OUTPUT stops accumulating.
+
+NOT: Needs to be set as inverse of input to enable the function.
+
+RESET: When OUTPUT = RESET, OUTPUT = 0.
+
+MANUAL: When MANUAL = 1, OUTPUT = 0.
+
+== RUNTIME MINUTE ==
+
+[[images/UserManual/image83.png|234x212px]]
+
+Calculate the device runtime in minutes.
+
+''Function''
+
+INPUT: If INPUT = 1, OUTPUT increases by 1 for every minute. If INPUT = 0, OUTPUT stops accumulating.
+
+NOT: Needs to be set as inverse of input to enable the function.
+
+RESET: When OUTPUT = RESET, OUTPUT = 0.
+
+MANUAL: When MANUAL = 1, OUTPUT = 0.
+
+== SETPOINT SEL ==
+
+[[images/UserManual/image84.png|234x237px]]
+
+Select setpoint base on modes status.
+
+''Function''
+
+OFFSET 1 is setpoint offset for MODE 1.
+
+OFFSET 2 is setpoint offset for MODE 2.
+
+{|
+! MODE1
+! MODE2
+! OUTPUT
+|-
+| 0
+| 0
+| SETPOINT
+|-
+| 1
+| 0
+| SETPOINT + OFFSET1
+|-
+| 0
+| 1
+| SETPOINT + OFFSET2
+|-
+| 1
+| 1
+| SETPOINT + OFFSET2
+|}
+
+== SQUARE ROOT ==
+
+[[images/UserManual/image85.png|234x136px]]
+
+Calculate the square root of the input.
+
+''Function''
+
+<math>OUTPUT = \ \sqrt{\text{INPUT}}</math>
+
+== SUB ==
+
+[[images/UserManual/image86.png|234x162px]]
+
+Calculate the subtraction between 2 inputs.
+
+''Function''
+
+<math>OUTPUT = \text{INPUT}_{1} - \text{INPUT}_{2}</math>
+
+== SUM ==
+
+[[images/UserManual/image87.png|234x411px]]
+
+Calculate the sum of all inputs.
+
+''Function''
+
+<math>OUTPUT = \ \text{INPUT}_{1} + {\text{INP}UT}_{2} + ...\text{INPUT}_{n}</math>
+
+== VARIABLE COMPARATOR ==
+
+[[images/UserManual/image88.png|234x565px]]
+
+Compare 12 inputs as reference points with desired setpoint to achieve a binary output control. This logic module has more options to apply on different types of appliance.
+
+''Function''
+
+INPUT 1-12 = Reference point variables
+
+MAX/MIN = Compare 12 inputs with max/min to obtain a reference variable
+
+COMPARATOR = Logic operator used to do logical relationship between reference variable and setpoint
+
+SETPOINT = Setpoint variable (desired control point)
+
+INTERLOCK = Interlock with an input status to enable or disable comparator
+
+DEADBAND = Dead band control for setpoint
+
+OFFSET = Setpoint offset
+
+OUTPUT = Output of logic in binary
+
+== VARIABLE RANGE ==
+
+[[images/UserManual/image89.png|234x187px]]
+
+Set the output to ON when input value falls within the specified range.
+
+''Function''
+
+{|
+! CONDITION
+! OUTPUT
+|-
+| INPUT &gt; UPPER LIMIT
+| 0
+|-
+| LOWER LIMIT &lt; INPUT &lt; UPPER LIMIT
+| 1
+|-
+| INPUT &lt; LOWER LIMIT
+| 0
+|}
+
+== XOR ==
+
+[[images/UserManual/image90.png|234x162px]]
+
+Compare inputs with XOR-gate to calculate the output.
+
+''Function''
+
+{|
+! Input 1
+! Input 2
+! Output
+|-
+| 0
+| 0
+| 0
+|-
+| 0
+| 1
+| 1
+|-
+| 1
+| 0
+| 1
+|-
+| 1
+| 1
+| 0
+|}
+
